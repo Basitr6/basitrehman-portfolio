@@ -95,8 +95,10 @@ const topology = document.querySelector('#topology');
 if (topology) {
   const buttons = topology.querySelectorAll('button[data-node]');
   const readout = topology.querySelector('#topology-readout');
+  const motionButton = topology.querySelector('#topology-motion');
   buttons.forEach((button) => button.addEventListener('click', () => {
     const [title, description] = selectNode(buttons, button);
+    topology.dataset.selected = button.dataset.node;
     const label = document.createElement('strong');
     label.textContent = title;
     readout.replaceChildren(label, ' · ' + description);
@@ -106,6 +108,14 @@ if (topology) {
       topology.classList.toggle('is-visible', entry.isIntersecting);
     }).observe(topology);
   }
+  const updateMotionButton = () => { motionButton.hidden = reducedMotion.matches; };
+  updateMotionButton();
+  reducedMotion.addEventListener('change', updateMotionButton);
+  motionButton.addEventListener('click', () => {
+    const paused = topology.toggleAttribute('data-paused');
+    motionButton.textContent = paused ? 'Resume' : 'Pause';
+    motionButton.setAttribute('aria-label', motionButton.textContent + ' topology animation');
+  });
 }
 
 const trace = document.querySelector('#trace');
@@ -230,12 +240,11 @@ function loadAnimationScript(filename) {
   });
 }
 
-const tiltSurfaces = '.topology, .project-card, .feature, .skills-grid article, .lab, .detail-visual';
-const scrollSurfaces = [
-  '.section-heading h2', '.project-info', '.topology .panel-bar', '.timeline > *',
-  '.feature .flow', '.lab-inspector', '.skills-grid article', '.credentials',
-  '#about .lede', '#contact .contact-form', '.subpage h1', '.project-detail-content h2',
-  '.project-cta', '.footer-inner'
+const tiltSurfaces = '.topology, .project-card, .skills-grid article, .lab, .detail-visual';
+const revealItems = [
+  '.section-heading', '.work-grid', '.feature > *', '.timeline > *', '.lab',
+  '.skills-grid', '.credentials', '.about-summary > *', '.contact-intro', '.contact-form',
+  '.subpage h1', '.project-detail-content h2', '.project-cta', '.footer-inner'
 ].join(', ');
 const precisePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
 
@@ -269,33 +278,44 @@ function addPointerTilt(surface) {
   precisePointer.addEventListener('change', reset);
 }
 
-window.addEventListener('DOMContentLoaded', () => {
+window.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll(tiltSurfaces).forEach(addPointerTilt);
   if (reducedMotion.matches) return;
 
-  loadAnimationScript('gsap.min.js').then(() => loadAnimationScript('ScrollTrigger.min.js')).then(() => {
+  try {
+    await loadAnimationScript('gsap.min.js');
+    await loadAnimationScript('ScrollTrigger.min.js');
+    const splash = document.querySelector('.splash');
+    await Promise.allSettled(splash?.getAnimations().map((animation) => animation.finished) ?? []);
     gsap.registerPlugin(ScrollTrigger);
     gsap.matchMedia().add({
       motion: '(prefers-reduced-motion: no-preference)',
       touch: '(pointer: coarse)'
     }, ({ conditions }) => {
       if (!conditions.motion) return;
-      const rotation = conditions.touch ? 10 : 17;
+      const rotation = conditions.touch ? 3 : 7;
+      const distance = conditions.touch ? 8 : 15;
       const heroItems = document.querySelectorAll('.hero-copy > *');
       if (heroItems.length && scrollY < 80) {
         gsap.from(heroItems, {
-          transformPerspective: 850, rotationX: -rotation, y: 8, duration: .45,
-          ease: 'power2.out', stagger: .045, clearProps: 'transform,transformOrigin'
+          transformPerspective: 950, rotationX: -rotation, y: distance, opacity: .76,
+          duration: .55, ease: 'power3.out', stagger: .075, clearProps: 'transform,opacity'
         });
       }
 
-      document.querySelectorAll(scrollSurfaces).forEach((item) => {
-        gsap.from(item, {
-          transformPerspective: 950, transformOrigin: '50% 75%', rotationX: rotation,
-          y: 8, duration: .45, ease: 'power2.out', clearProps: 'transform,transformOrigin',
-          scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+      document.querySelectorAll('main .section, .project-detail-content, .project-cta, .site-footer').forEach((section) => {
+        const items = [...section.querySelectorAll(revealItems)].flatMap((item) =>
+          item.matches('.work-grid, .skills-grid') ? [...item.children] : [item]
+        );
+        if (!items.length) return;
+        gsap.from(items, {
+          y: distance, opacity: .82, duration: .5, stagger: .065, ease: 'power3.out',
+          immediateRender: false, clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: items[0], start: 'top 91%', once: true }
         });
       });
     });
-  }).catch(() => { /* Animation is optional. */ });
+  } catch {
+    // Content and CSS interactions remain available when the animation CDN is unavailable.
+  }
 });

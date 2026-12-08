@@ -63,17 +63,23 @@
   <section class="hero">
     <div class="container hero-layout">
       <div class="hero-copy">
-        <h1>Basit Rehman</h1>
-        <p class="hero-role">Computer Engineering student</p>
+        <p class="hero-role">Basit Rehman <span>·</span> Computer Engineering student</p>
+        <h1>From packets<br> to <em>Python.</em></h1>
         <p class="hero-intro">I study at COMSATS and work on projects in networking and Python automation. I’m also learning Linux and cloud infrastructure.</p>
         <div class="actions"><a class="button primary" href="#work">Explore projects <span aria-hidden="true">↗</span></a><a class="button secondary" href="#contact">Get in touch</a></div>
       </div>
-      <div class="topology panel" id="topology">
-        <div class="panel-bar"><span><i class="status-dot"></i> NETWORK TOPOLOGY</span><span>SIMULATION</span></div>
+      <div class="topology panel" id="topology" data-selected="router">
+        <div class="panel-bar">
+          <span><i class="status-dot"></i> NETWORK TOPOLOGY</span>
+          <span class="topology-meta">SIMULATION <button type="button" id="topology-motion" aria-label="Pause topology animation" hidden>Pause</button></span>
+        </div>
         <div class="topology-diagram">
           <div class="topology-plane">
           <svg class="network-lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M17 25H35V50H50 M17 75H35V50 M50 50H67V25H83 M67 50V75H83"/>
+            <path class="network-route" data-route="client" d="M17 25H35V50H50"/>
+            <path class="network-route" data-route="firewall" d="M17 75H35V50H50"/>
+            <path class="network-route" data-route="server" d="M50 50H67V25H83"/>
+            <path class="network-route" data-route="cloud" d="M50 50H67V75H83"/>
           </svg>
           <span class="packet packet-in" aria-hidden="true"></span><span class="packet packet-out" aria-hidden="true"></span>
           <button type="button" class="topology-node client" data-node="client" aria-pressed="false"><span aria-hidden="true">▣</span> Client</button>
@@ -90,7 +96,7 @@
   </section>
 
   <section class="container section" id="work">
-    <header class="section-heading"><h2>Projects</h2></header>
+    <header class="section-heading"><h2>Projects</h2><a class="text-link section-link" href="https://github.com/Basitr6">Explore GitHub ↗</a></header>
     <div class="work-grid">
       <article class="project-card panel networking">
         <div class="project-visual screenshot"><img src="assets/screenshots/campus-network.png" width="648" height="219" alt="Cisco Packet Tracer topology showing the campus network" loading="lazy" decoding="async"><span>PACKET TRACER SCREENSHOT</span></div>
@@ -109,21 +115,45 @@
         <div class="project-info"><p class="eyebrow">VERILOG / PYTHON</p><h3><a data-project="hardware" href="project.html?id=hardware">RISC-V Processor Simulator <span aria-hidden="true">↗</span></a></h3><p>A custom Verilog core, Python assembler and dashboard for registers and memory.</p></div>
       </article>
     </div>
-    <a class="text-link" href="https://github.com/Basitr6">Explore GitHub ↗</a>
   </section>
 
   <section class="container section" id="fyp">
     <div class="feature panel">
       <div><p class="eyebrow">FINAL YEAR PROJECT</p><h2>Intelligent Traffic Congestion Prediction and Control System</h2><p>The project explores using congestion forecasts to inform traffic control decisions.</p></div>
-      <div class="flow" aria-label="Conceptual project flow"><span>Traffic conditions</span><i aria-hidden="true">↓</i><span>Congestion prediction</span><i aria-hidden="true">↓</i><span>Traffic control</span></div>
+      <div class="architecture" aria-label="Conceptual technical architecture">
+        <div class="panel-bar"><span>CONCEPT ARCHITECTURE</span><span>EXPAND A STAGE</span></div>
+        <ol class="architecture-stages">
+          <li><details name="traffic-architecture" open>
+            <summary><span class="stage-index" aria-hidden="true">01</span><span>Traffic detection</span></summary>
+            <p>Roadside observations become vehicle counts and queue estimates for each approach.</p>
+          </details></li>
+          <li><details name="traffic-architecture">
+            <summary><span class="stage-index" aria-hidden="true">02</span><span>Congestion forecasting</span></summary>
+            <p>A forecasting component uses recent traffic observations to estimate near-term congestion.</p>
+          </details></li>
+          <li><details name="traffic-architecture">
+            <summary><span class="stage-index" aria-hidden="true">03</span><span>MQTT communication</span></summary>
+            <p>The forecasting component publishes congestion estimates to an MQTT broker. The controller subscribes to receive them.</p>
+          </details></li>
+          <li><details name="traffic-architecture">
+            <summary><span class="stage-index" aria-hidden="true">04</span><span>Traffic signal control</span></summary>
+            <p>The controller considers the forecast when choosing signal timings, within the junction’s phase and clearance constraints.</p>
+          </details></li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="container section split" id="experience">
-    <header class="section-heading"><div><h2>PTCL internship</h2><p>Data Center &amp; Cloud Technology Intern · Islamabad</p></div></header>
+    <header class="section-heading"><div>
+      <img class="company-logo" src="assets/ptcl.png" width="300" height="150" loading="lazy" decoding="async" alt="">
+      <h2>PTCL internship</h2>
+      <p class="experience-role">Technology Intern · Islamabad</p>
+      <p>Data Center Network Operations (Cloud &amp; EDN)</p>
+    </div></header>
     <ol class="timeline">
-      <li><h3>Data center networking</h3><p>I learned how Cisco switches are used in a data center.</p></li>
-      <li><h3>Cloud / EDN</h3><p>I learned about network troubleshooting and the documentation used in day-to-day operations.</p></li>
+      <li><h3>Data center networking</h3><p>I learned how Cisco switches fit into enterprise data center operations.</p></li>
+      <li><h3>Cloud &amp; EDN operations</h3><p>I gained exposure to network troubleshooting and the technical documentation used in day-to-day operations.</p></li>
     </ol>
   </section>
 
@@ -147,16 +177,30 @@
       <article class="panel"><h3>Python automation</h3><p>Python, REST APIs, file handling, unit testing, Git and GitHub.</p></article>
       <article class="panel"><h3>Linux &amp; cloud</h3><p>Linux CLI, system administration, troubleshooting, AWS fundamentals and technical documentation.</p></article>
     </div>
-    <div class="credentials"><h3>Courses &amp; professional learning</h3><ul><li>Cisco Networking Academy · Introduction to Networks</li><li>Google Project Management</li><li>Google AI Essentials</li><li>LUMS · Business Communication &amp; AI for Professionals</li><li>COMBITS 2025</li><li>CCNA 200-301 · In progress</li></ul></div>
+    <div class="credentials">
+      <h3>Courses &amp; professional learning</h3>
+      <ul>
+        <li><strong>Introduction to Networks</strong><span>Cisco Networking Academy</span></li>
+        <li><strong>Google Project Management</strong></li>
+        <li><strong>Google AI Essentials</strong></li>
+        <li><strong>Business Communication &amp; AI for Professionals</strong><span>LUMS</span></li>
+        <li><strong>COMBITS 2025</strong></li>
+        <li><strong>CCNA 200-301</strong><span>In progress</span></li>
+      </ul>
+    </div>
   </section>
 
   <section class="container section split" id="about">
     <header class="section-heading"><h2>About me</h2></header>
-    <div><p class="lede">I study Computer Engineering at COMSATS University Islamabad, Attock Campus.</p><a class="text-link" href="about.html">Education and technical background ↗</a></div>
+    <div class="about-summary">
+      <p class="lede">I study Computer Engineering at COMSATS University Islamabad, Attock Campus.</p>
+      <p>I’m interested in enterprise networks, Python automation, Linux administration and cloud infrastructure.</p>
+      <a class="text-link" href="about.html">Education and technical background ↗</a>
+    </div>
   </section>
 
   <section class="container section split" id="contact">
-    <div><h2>Contact</h2><a class="text-link" href="mailto:basitrehman159@gmail.com">basitrehman159@gmail.com ↗</a><a class="text-link" href="https://www.linkedin.com/in/basit-rehman/">Connect on LinkedIn ↗</a></div>
+    <div class="contact-intro"><h2>Contact</h2><p>For internship opportunities, engineering projects or collaboration, reach me by email or LinkedIn.</p><a class="text-link" href="mailto:basitrehman159@gmail.com">basitrehman159@gmail.com ↗</a><a class="text-link" href="https://www.linkedin.com/in/basit-rehman/">Connect on LinkedIn ↗</a></div>
     <form class="panel contact-form" id="contact-form" action="mailto:basitrehman159@gmail.com" method="post" enctype="text/plain">
       <label>Name<input name="name" autocomplete="name" required maxlength="100"></label>
       <label>Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
@@ -179,7 +223,7 @@
   <div class="container footer-inner">
     <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true">BR</span>Basit Rehman</a>
     <nav aria-label="Footer"><a href="resume.html">Résumé page</a><a href="https://github.com/Basitr6">GitHub</a><a href="https://www.linkedin.com/in/basit-rehman/">LinkedIn</a><a href="index.html#updates">Tech feed</a></nav>
-    <a href="#main">Back to top ↑</a>
+    <a class="footer-top" href="#main">Back to top ↑</a>
   </div>
 </footer>
 <script defer src="script.js"></script>
