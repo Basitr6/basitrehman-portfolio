@@ -45,9 +45,19 @@ const projectDetails = {
   }
 };
 
+window.portfolioProjects = projectDetails;
 const detailRoot = document.querySelector('#project-detail');
-const id = new URLSearchParams(window.location.search).get('id') || 'python';
-const project = projectDetails[id] || projectDetails.python;
+if (detailRoot) {
+const requested = new URLSearchParams(location.search).get('id');
+const id = Object.hasOwn(projectDetails, requested) ? requested : 'python';
+const project = projectDetails[id];
+const visuals = {
+  python: { src: 'screenshots/smart-file-organizer.png', width: 1918, height: 1019, alt: 'Smart File Organizer desktop application interface', caption: 'Application screenshot' },
+  hardware: { src: 'covers/risc-v-simulator.svg', width: 800, height: 500, alt: '', caption: 'Project illustration' },
+  security: { src: 'covers/netsentinel.svg', width: 800, height: 500, alt: '', caption: 'Project illustration' },
+  networking: { src: 'screenshots/campus-network.png', width: 648, height: 219, alt: 'Cisco Packet Tracer topology showing the campus network', caption: 'Packet Tracer screenshot' }
+};
+const visual = visuals[id];
 
 detailRoot.innerHTML = `
   <section class="project-detail-hero">
@@ -59,7 +69,10 @@ detailRoot.innerHTML = `
       <p class="project-detail-summary">${project.summary}</p>
       <div class="project-detail-actions"><a class="button button-dark" href="${project.repo}" target="_blank" rel="noreferrer">View repository <span>↗</span></a></div>
     </div>
-    <div class="project-detail-visual ${project.visual}" aria-label="${project.title} visual"></div>
+    <figure class="detail-visual">
+      <img src="assets/${visual.src}" width="${visual.width}" height="${visual.height}" alt="${visual.alt}" decoding="async">
+      <figcaption>${visual.caption}</figcaption>
+    </figure>
   </section>
   <section class="project-detail-content">
     <div class="detail-story"><p class="eyebrow">Case study // ${project.number}</p><h2>Built to make<br /><em>systems clearer.</em></h2><div class="story-block"><span>01 // Problem</span><p>${project.problem}</p></div><div class="story-block"><span>02 // Architecture</span><p>${project.solution}</p></div><div class="story-block"><span>03 // Implementation</span><p>${project.steps.join(' · ')}</p></div><div class="story-block"><span>04 // Result</span><p>${project.result}</p></div></div>
@@ -69,3 +82,4 @@ detailRoot.innerHTML = `
 `;
 
 document.title = `${project.title} — Basit Rehman`;
+}

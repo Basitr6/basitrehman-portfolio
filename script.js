@@ -1,329 +1,301 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const mobileNav = document.querySelector('.mobile-nav');
-menuToggle?.addEventListener('click', () => {
-  const isOpen = mobileNav.classList.toggle('open');
-  menuToggle.setAttribute('aria-expanded', String(isOpen));
-  menuToggle.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
-  mobileNav.setAttribute('aria-hidden', String(!isOpen));
+const root = document.documentElement;
+const themeToggle = document.querySelector('#theme-toggle');
+const systemTheme = matchMedia('(prefers-color-scheme: light)');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateThemeControl() {
+  const light = (root.dataset.theme ?? (systemTheme.matches ? 'light' : 'dark')) === 'light';
+  themeToggle.setAttribute('aria-pressed', String(light));
+  themeToggle.firstElementChild.textContent = light ? '☾' : '☼';
+  document.querySelector('meta[name="theme-color"]').content = light ? '#f2f7fb' : '#08111e';
+}
+
+themeToggle.hidden = false;
+updateThemeControl();
+systemTheme.addEventListener('change', updateThemeControl);
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = themeToggle.getAttribute('aria-pressed') === 'true' ? 'dark' : 'light';
+  try { localStorage.setItem('portfolio-theme', root.dataset.theme); } catch { /* Keep the current theme. */ }
+  updateThemeControl();
 });
-mobileNav?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => {
-  mobileNav.classList.remove('open');
-  menuToggle.setAttribute('aria-expanded', 'false');
-  menuToggle.setAttribute('aria-label', 'Open navigation menu');
-  mobileNav.setAttribute('aria-hidden', 'true');
-}));
-document.addEventListener('click', (event) => {
-  if (!mobileNav?.classList.contains('open') || mobileNav.contains(event.target) || menuToggle?.contains(event.target)) return;
-  mobileNav.classList.remove('open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  menuToggle?.setAttribute('aria-label', 'Open navigation menu');
-  mobileNav.setAttribute('aria-hidden', 'true');
+
+const menu = document.querySelector('#primary-nav');
+const menuToggle = document.querySelector('.menu-toggle');
+const mobile = matchMedia('(max-width: 880px)');
+
+function setMenu(open) {
+  menu.toggleAttribute('data-open', open);
+  menuToggle.setAttribute('aria-expanded', String(open));
+}
+
+menu.dataset.enhanced = '';
+menuToggle.hidden = false;
+menuToggle.addEventListener('click', () => setMenu(!menu.hasAttribute('data-open')));
+mobile.addEventListener('change', () => setMenu(false));
+menu.addEventListener('click', (event) => {
+  const link = event.target.closest('a');
+  if (!link || !mobile.matches) return;
+  setMenu(false);
+  const destination = new URL(link.href);
+  const current = location.pathname.replace(/index\.html$/, '');
+  if (destination.pathname.replace(/index\.html$/, '') === current && destination.hash) {
+    const section = document.getElementById(destination.hash.slice(1));
+    section?.setAttribute('tabindex', '-1');
+    section?.focus({ preventScroll: true });
+  }
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key !== 'Escape' || !mobileNav?.classList.contains('open')) return;
-  mobileNav.classList.remove('open');
-  menuToggle?.setAttribute('aria-expanded', 'false');
-  menuToggle?.setAttribute('aria-label', 'Open navigation menu');
-  mobileNav.setAttribute('aria-hidden', 'true');
-});
-
-const themeToggle = document.querySelector('#theme-toggle');
-const savedTheme = localStorage.getItem('portfolio-theme');
-if (savedTheme === 'light') document.body.classList.add('light-mode');
-function updateThemeButton() {
-  const lightMode = document.body.classList.contains('light-mode');
-  themeToggle?.setAttribute('aria-pressed', String(lightMode));
-  themeToggle?.setAttribute('aria-label', lightMode ? 'Switch to dark mode' : 'Switch to light mode');
-  if (themeToggle) themeToggle.innerHTML = `<span class="theme-icon">${lightMode ? '☾' : '☼'}</span><span class="theme-label">${lightMode ? 'Dark mode' : 'Light mode'}</span>`;
-}
-updateThemeButton();
-themeToggle?.addEventListener('click', () => {
-  document.body.classList.toggle('light-mode');
-  localStorage.setItem('portfolio-theme', document.body.classList.contains('light-mode') ? 'light' : 'dark');
-  updateThemeButton();
-});
-
-const contactForm = document.querySelector('#contact-form');
-contactForm?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  const data = new FormData(contactForm);
-  const subject = encodeURIComponent(`Project enquiry from ${data.get('name')}`);
-  const body = encodeURIComponent(`${data.get('message')}\n\nReply to: ${data.get('email')}`);
-  window.location.href = `mailto:basitrehman159@gmail.com?subject=${subject}&body=${body}`;
-  contactForm.querySelector('.form-status').textContent = 'Opening your email client…';
-});
-
-const newsGrid = document.querySelector('#news-grid');
-const newsStatus = document.querySelector('#news-status');
-const refreshNews = document.querySelector('#refresh-news');
-const newsFallback = [
-  { title: 'The technology feed is temporarily offline', text: 'The live feed could not be reached. Refresh to try again, or explore Basit’s technical projects below.', url: '#work', source: 'LOCAL FALLBACK' },
-  { title: 'Building network security tools', text: 'NetSentinel explores packet inspection, ARP spoof detection and practical security reporting.', url: 'https://github.com/Basitr6/NetSentinel', source: 'BASIT // LAB' },
-  { title: 'Hardware meets software', text: 'The RISC-V Simulator connects Verilog hardware, a Python assembler and a browser dashboard.', url: 'https://github.com/Basitr6/RISC--V-Simulator-', source: 'BASIT // LAB' }
-];
-function renderNews(items, fallback = false) {
-  const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (character) => ({
-    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'
-  }[character]));
-  newsGrid.innerHTML = items.map((item, index) => {
-    const safeTitle = escapeHtml(item.title || 'Untitled technology story');
-    const safeText = escapeHtml(item.text || 'Read the original story for the full technical context.');
-    const safeUrl = escapeHtml(item.url || '#');
-    const source = escapeHtml(item.source || 'TECH FEED');
-    return `<article class="update-card news-card"><span class="update-date">${source} // ${String(index + 1).padStart(2, '0')}</span><span class="update-icon">↗</span><h3>${safeTitle}</h3><p>${safeText}</p><a href="${safeUrl}" target="${safeUrl.startsWith('http') ? '_blank' : '_self'}" rel="noreferrer">Read original story <span>↗</span></a></article>`;
-  }).join('');
-  newsStatus.textContent = fallback ? 'Showing saved portfolio updates while the live feed reconnects.' : `Live feed refreshed · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-}
-async function loadNews() {
-  refreshNews?.classList.add('is-loading');
-  if (newsStatus) newsStatus.textContent = 'Refreshing technology feed…';
-  try {
-    const response = await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&query=technology&hitsPerPage=6');
-    if (!response.ok) throw new Error(`News feed returned ${response.status}`);
-    const data = await response.json();
-    const items = data.hits.filter((hit) => hit.title && hit.url).slice(0, 3).map((hit) => ({
-      title: hit.title,
-      text: `${hit.author || 'Community contributor'} · ${hit.points || 0} points · ${hit.num_comments || 0} comments`,
-      url: hit.url,
-      source: 'HACKER NEWS'
-    }));
-    if (!items.length) throw new Error('No news stories returned');
-    renderNews(items);
-  } catch (error) {
-    renderNews(newsFallback, true);
-  } finally {
-    refreshNews?.classList.remove('is-loading');
-  }
-}
-refreshNews?.addEventListener('click', loadNews);
-if (newsGrid) loadNews();
-
-const aiPanel = document.querySelector('#ai-panel');
-const aiMessages = document.querySelector('#ai-messages');
-const aiInput = document.querySelector('#ai-input');
-document.querySelector('#ai-trigger')?.addEventListener('click', () => {
-  aiPanel.classList.add('open');
-  aiPanel.setAttribute('aria-hidden', 'false');
-  aiInput.focus();
-});
-document.querySelector('#ai-close')?.addEventListener('click', () => {
-  aiPanel.classList.remove('open');
-  aiPanel.setAttribute('aria-hidden', 'true');
-});
-
-const answers = [
-  { keys: ['do', 'does', 'work', 'who'], answer: 'Basit is a product-minded software engineer who designs and builds thoughtful web products, AI tools and digital experiences from Pakistan, working remotely with teams everywhere.' },
-  { keys: ['available', 'hire', 'work together', 'contact'], answer: 'Yes — Basit is available for select projects. The best way to start is to send a note through the contact form or email hello@basitrehman.tech with a little about your idea.' },
-  { keys: ['project', 'portfolio', 'made', 'work'], answer: 'You can explore Saffron (operations), Orbit AI (a team second brain), Nomad (slow travel) and Frames (a motion experiment) in the work section above.' },
-  { keys: ['process', 'how'], answer: 'Basit’s process is simple: listen first, make the idea tangible with prototypes, then build with care and attention to the long term.' },
-  { keys: ['skill', 'tech', 'technology'], answer: 'His sweet spot is product engineering: modern web development, AI and automation, interaction design, and making complex things feel clear.' }
-];
-function getAnswer(question) {
-  const normalized = question.toLowerCase();
-  const match = answers.find((item) => item.keys.some((key) => normalized.includes(key)));
-  return match?.answer || 'That’s a good question. I know Basit best through his work, process and availability — try asking about one of those, or send him a message directly at hello@basitrehman.tech.';
-}
-function addMessage(text, type) {
-  const message = document.createElement('div');
-  message.className = `message ${type}`;
-  message.textContent = text;
-  aiMessages.appendChild(message);
-  aiMessages.scrollTop = aiMessages.scrollHeight;
-}
-function ask(question) {
-  if (!question.trim()) return;
-  addMessage(question, 'user');
-  setTimeout(() => addMessage(getAnswer(question), 'assistant'), 350);
-}
-document.querySelector('#ai-form')?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  ask(aiInput.value);
-  aiInput.value = '';
-});
-document.querySelectorAll('.quick-prompts button').forEach((button) => button.addEventListener('click', () => ask(button.textContent)));
-
-document.querySelectorAll('.sparkle-field i').forEach((sparkle, index) => {
-  const drift = 10 + Math.random() * 18;
-  sparkle.style.setProperty('--drift-x', `${(Math.random() - 0.5) * 90}px`);
-  sparkle.style.setProperty('--drift-y', `${(Math.random() - 0.5) * 90}px`);
-  sparkle.style.setProperty('--drift-time', `${drift}s`);
-  sparkle.style.animationDelay = `${-(Math.random() * drift)}s`;
-  sparkle.style.fontSize = `${9 + Math.random() * 10}px`;
-  sparkle.style.left = `${Math.random() * 96}%`;
-  sparkle.style.top = `${Math.random() * 94}%`;
-  sparkle.dataset.index = String(index);
-});
-
-const pointerFine = window.matchMedia('(pointer: fine)').matches;
-const cursorGlow = document.querySelector('.cursor-glow');
-const cursorDot = document.querySelector('.cursor-dot');
-if (pointerFine && cursorGlow && cursorDot) {
-  window.addEventListener('pointermove', (event) => {
-    cursorGlow.style.transform = `translate3d(${event.clientX - 180}px, ${event.clientY - 180}px, 0)`;
-    cursorDot.style.transform = `translate3d(${event.clientX - 4}px, ${event.clientY - 4}px, 0)`;
-  });
-  document.querySelectorAll('a, button, .project-card').forEach((element) => {
-    element.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
-    element.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
-  });
-}
-
-document.querySelectorAll('.button, .ai-trigger').forEach((button) => {
-  button.addEventListener('pointermove', (event) => {
-    if (!pointerFine) return;
-    const bounds = button.getBoundingClientRect();
-    button.style.transform = `translate(${(event.clientX - bounds.left - bounds.width / 2) * 0.12}px, ${(event.clientY - bounds.top - bounds.height / 2) * 0.12}px)`;
-  });
-  button.addEventListener('pointerleave', () => { button.style.transform = ''; });
-});
-
-document.querySelectorAll('.project-card').forEach((card) => {
-  card.setAttribute('tabindex', '0');
-  card.addEventListener('pointermove', (event) => {
-    if (!pointerFine) return;
-    const bounds = card.getBoundingClientRect();
-    const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-    const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-    card.style.transform = `perspective(900px) rotateX(${y * -5}deg) rotateY(${x * 6}deg) translateY(-7px)`;
-  });
-  card.addEventListener('pointerleave', () => { card.style.transform = ''; });
-});
-
-const projectModal = document.querySelector('#project-modal');
-const modalTitle = document.querySelector('#modal-title');
-const modalDescription = document.querySelector('#modal-description');
-const modalTag = document.querySelector('#modal-tag');
-const modalCta = document.querySelector('#modal-cta');
-function openProject(card) {
-  window.location.href = `project.html?id=${encodeURIComponent(card.dataset.category)}`;
-}
-document.querySelectorAll('.project-card').forEach((card) => {
-  card.addEventListener('click', () => openProject(card));
-  card.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); openProject(card); }
-  });
-});
-function closeProject() {
-  projectModal.classList.remove('open');
-  projectModal.setAttribute('aria-hidden', 'true');
-}
-document.querySelector('#modal-close')?.addEventListener('click', closeProject);
-projectModal?.addEventListener('click', (event) => { if (event.target === projectModal) closeProject(); });
-document.querySelector('#modal-cta')?.addEventListener('click', closeProject);
-
-const revealItems = document.querySelectorAll('.section-heading, .project-card, .process-item, .about-content, .about-facts, .contact-copy, .contact-form');
-const revealObserver = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revealObserver.unobserve(entry.target); } });
-}, { threshold: 0.12 });
-revealItems.forEach((element) => { element.classList.add('reveal-item'); revealObserver.observe(element); });
-
-const heroArt = document.querySelector('.hero-art');
-window.addEventListener('scroll', () => {
-  if (heroArt && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroArt.style.transform = `translateY(${Math.min(window.scrollY * 0.08, 30)}px)`;
-}, { passive: true });
-
-const networkCanvas = document.querySelector('#network-background');
-const networkContext = networkCanvas?.getContext('2d');
-const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-let networkPoints = [];
-let networkFrame;
-
-function resizeNetwork() {
-  if (!networkCanvas || !networkContext) return;
-  const ratio = Math.min(window.devicePixelRatio || 1, 2);
-  networkCanvas.width = window.innerWidth * ratio;
-  networkCanvas.height = window.innerHeight * ratio;
-  networkCanvas.style.width = `${window.innerWidth}px`;
-  networkCanvas.style.height = `${window.innerHeight}px`;
-  networkContext.setTransform(ratio, 0, 0, ratio, 0, 0);
-  const count = Math.min(44, Math.max(18, Math.floor((window.innerWidth * window.innerHeight) / 34000)));
-  networkPoints = Array.from({ length: count }, () => ({
-    x: Math.random() * window.innerWidth,
-    y: Math.random() * window.innerHeight,
-    vx: (Math.random() - 0.5) * 0.18,
-    vy: (Math.random() - 0.5) * 0.18,
-    radius: Math.random() * 1.7 + 0.5
-  }));
-}
-
-function drawNetwork() {
-  if (!networkContext || !networkCanvas) return;
-  if (document.hidden) {
-    networkFrame = null;
-    return;
-  }
-  const width = window.innerWidth;
-  const height = window.innerHeight;
-  networkContext.clearRect(0, 0, width, height);
-  const points = networkPoints;
-  points.forEach((point) => {
-    if (!reduceMotion) {
-      point.x += point.vx;
-      point.y += point.vy;
-      if (point.x < -20 || point.x > width + 20) point.vx *= -1;
-      if (point.y < -20 || point.y > height + 20) point.vy *= -1;
-    }
-    networkContext.beginPath();
-    networkContext.arc(point.x, point.y, point.radius, 0, Math.PI * 2);
-    networkContext.fillStyle = 'rgba(16, 17, 19, .44)';
-    networkContext.fill();
-  });
-  for (let first = 0; first < points.length; first += 1) {
-    for (let second = first + 1; second < points.length; second += 1) {
-      const dx = points[first].x - points[second].x;
-      const dy = points[first].y - points[second].y;
-      const distanceSquared = dx * dx + dy * dy;
-      if (distanceSquared < 17640) {
-        const distance = Math.sqrt(distanceSquared);
-        networkContext.beginPath();
-        networkContext.moveTo(points[first].x, points[first].y);
-        networkContext.lineTo(points[second].x, points[second].y);
-        networkContext.strokeStyle = `rgba(16, 17, 19, ${0.16 * (1 - distance / 145)})`;
-        networkContext.lineWidth = 0.7;
-        networkContext.stroke();
-      }
-    }
-  }
-  if (!reduceMotion) networkFrame = requestAnimationFrame(drawNetwork);
-}
-
-resizeNetwork();
-drawNetwork();
-window.addEventListener('resize', resizeNetwork);
-window.addEventListener('resize', () => {
-  if (!reduceMotion) {
-    cancelAnimationFrame(networkFrame);
-    drawNetwork();
+  if (event.key === 'Escape' && menu.hasAttribute('data-open')) {
+    setMenu(false);
+    menuToggle.focus();
   }
 });
-document.addEventListener('visibilitychange', () => {
-  if (!document.hidden && !reduceMotion && !networkFrame) drawNetwork();
+document.addEventListener('click', (event) => {
+  if (!event.target.closest('.site-header')) setMenu(false);
 });
-const labNodes = {
-  client: { kicker: 'NODE 01 // CLIENT', title: 'Understand the user path', text: 'I start from the person, workflow or operational pain—not from a tool. That keeps the system useful and measurable.', tags: ['requirements', 'documentation'] },
-  firewall: { kicker: 'NODE 02 // FIREWALL', title: 'Make trust boundaries visible', text: 'I think about what should be allowed, denied and logged. Clear rules reduce risk without making the network impossible to use.', tags: ['ACLs', 'monitoring'] },
-  router: { kicker: 'NODE 03 // ROUTER', title: 'Move traffic deliberately', text: 'Addressing, routing and segmentation turn a collection of devices into an infrastructure that can be diagnosed and scaled.', tags: ['TCP/IP', 'routing'] },
-  server: { kicker: 'NODE 04 // SERVER', title: 'Automate the repeatable work', text: 'Python and Linux help me convert manual checks, reports and operational tasks into repeatable workflows with useful evidence.', tags: ['Python', 'Linux'] },
-  cloud: { kicker: 'NODE 05 // CLOUD', title: 'Design for visibility', text: 'Cloud systems should be understandable after deployment. I value logs, documentation and simple operational handoffs as much as the build.', tags: ['cloud', 'observability'] }
+
+const dialog = document.querySelector('#project-modal');
+if (dialog?.showModal) {
+  document.querySelectorAll('a[data-project]').forEach((link) => {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const project = window.portfolioProjects?.[link.dataset.project];
+      if (!project) return;
+      event.preventDefault();
+      dialog.querySelector('#modal-kicker').textContent = project.eyebrow;
+      dialog.querySelector('#modal-title').textContent = project.title;
+      dialog.querySelector('#modal-description').textContent = project.summary;
+      dialog.querySelector('#modal-case').href = link.href;
+      dialog.querySelector('#modal-repo').href = project.repo;
+      dialog.showModal();
+    });
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const bounds = dialog.getBoundingClientRect();
+    if (event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+  });
+}
+
+const nodes = {
+  client: ['Client', 'Starts the request. Check addressing, DNS resolution and reachability from the client first.'],
+  firewall: ['Firewall', 'Checks the request against policy. Review ACL direction, rule order and deny logs.'],
+  router: ['Router', 'Moves packets between network segments. Check the route table, next hop and return path.'],
+  server: ['Server', 'Receives the request. Check whether the service is listening and review application logs.'],
+  cloud: ['Cloud', 'Represents an upstream service. Check upstream routing, access policy and service health.']
 };
-const coverImages = { python: 'assets/covers/smart-file-organizer.svg', hardware: 'assets/covers/risc-v-simulator.svg', security: 'assets/covers/netsentinel.svg', networking: 'assets/covers/campus-network.svg' };
-document.querySelectorAll('.project-card[data-category]').forEach((card) => {
-  const image = coverImages[card.dataset.category];
-  const visual = card.querySelector('.project-visual');
-  if (!image || !visual || visual.querySelector('.project-cover')) return;
-  const cover = document.createElement('img');
-  cover.className = 'project-cover';
-  cover.src = image;
-  cover.alt = `${card.querySelector('h3')?.textContent || 'Project'} interface preview`;
-  cover.loading = 'lazy';
-  visual.prepend(cover);
+
+function selectNode(buttons, selected) {
+  buttons.forEach((button) => button.setAttribute('aria-pressed', String(button === selected)));
+  return nodes[selected.dataset.node];
+}
+
+const topology = document.querySelector('#topology');
+if (topology) {
+  const buttons = topology.querySelectorAll('button[data-node]');
+  const readout = topology.querySelector('#topology-readout');
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const [title, description] = selectNode(buttons, button);
+    const label = document.createElement('strong');
+    label.textContent = title;
+    readout.replaceChildren(label, ' · ' + description);
+  }));
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      topology.classList.toggle('is-visible', entry.isIntersecting);
+    }).observe(topology);
+  }
+}
+
+const trace = document.querySelector('#trace');
+if (trace) {
+  const buttons = [...document.querySelectorAll('.lab-path button')];
+  const scenario = document.querySelector('#lab-scenario');
+  const result = document.querySelector('#lab-result');
+  let timer;
+
+  function inspect(button) {
+    const [title, description] = selectNode(buttons, button);
+    document.querySelector('#lab-title').textContent = title;
+    document.querySelector('#lab-text').textContent = description;
+  }
+  function resetPath() {
+    clearTimeout(timer);
+    buttons.forEach((button) => button.classList.remove('traced', 'blocked'));
+  }
+
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    resetPath();
+    inspect(button);
+    result.textContent = 'Inspecting ' + nodes[button.dataset.node][0] + '.';
+  }));
+  scenario.addEventListener('change', () => {
+    resetPath();
+    result.textContent = 'Ready to trace.';
+  });
+  trace.addEventListener('click', () => {
+    resetPath();
+    const blocked = scenario.value === 'block';
+    const lastHop = blocked ? 1 : buttons.length - 1;
+
+    function visit(hop) {
+      const button = buttons[hop];
+      button.classList.add(blocked && hop === lastHop ? 'blocked' : 'traced');
+      if (hop < lastHop) {
+        if (reducedMotion.matches) visit(hop + 1);
+        else timer = setTimeout(() => visit(hop + 1), 180);
+        return;
+      }
+      inspect(button);
+      result.textContent = blocked
+        ? 'Blocked at the firewall. Downstream devices never receive this request.'
+        : 'Delivered to the cloud service through all five hops.';
+    }
+    result.textContent = 'Tracing packet…';
+    visit(0);
+  });
+}
+
+const contact = document.querySelector('#contact-form');
+const printResume = document.querySelector('#print-resume');
+if (printResume) {
+  printResume.hidden = false;
+  printResume.addEventListener('click', () => window.print());
+}
+
+contact?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const data = new FormData(contact);
+  const name = data.get('name').trim().replace(/[\r\n]+/g, ' ');
+  const email = data.get('email').trim();
+  const message = data.get('message').trim();
+  const subject = encodeURIComponent('Portfolio inquiry from ' + name);
+  const body = encodeURIComponent(message + '\r\n\r\n' + name + '\r\n' + email);
+  contact.querySelector('.form-status').textContent = 'Review and send the draft in your email app.';
+  location.href = 'mailto:basitrehman159@gmail.com?subject=' + subject + '&body=' + body;
 });
-document.querySelectorAll('.lab-node').forEach((node) => node.addEventListener('click', () => {
-  const data = labNodes[node.dataset.node];
-  if (!data) return;
-  document.querySelectorAll('.lab-node').forEach((item) => item.classList.toggle('active', item === node));
-  document.querySelector('#lab-kicker').textContent = data.kicker;
-  document.querySelector('#lab-title').textContent = data.title;
-  document.querySelector('#lab-text').textContent = data.text;
-  document.querySelector('#lab-tags').innerHTML = data.tags.map((tag) => `<span>${tag}</span>`).join('');
-}));
+
+const feed = document.querySelector('#updates');
+if (feed) {
+  const refresh = feed.querySelector('#refresh-news');
+  const status = feed.querySelector('#news-status');
+  const list = feed.querySelector('#news-grid');
+  let loaded = false;
+
+  async function loadNews() {
+    refresh.disabled = true;
+    status.textContent = 'Loading stories…';
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 8000);
+    try {
+      const response = await fetch('https://hn.algolia.com/api/v1/search_by_date?tags=story&query=technology&hitsPerPage=6', { signal: controller.signal });
+      if (!response.ok) throw new Error('News service unavailable');
+      const { hits } = await response.json();
+      const stories = hits.filter((item) => item.title && /^\d+$/.test(item.objectID)).map((item) => {
+        const row = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = 'https://news.ycombinator.com/item?id=' + item.objectID;
+        link.textContent = item.title;
+        row.append(link);
+        return row;
+      });
+      list.replaceChildren(...stories);
+      loaded = true;
+      status.textContent = stories.length ? '' : 'No stories returned.';
+    } catch {
+      status.textContent = loaded ? 'Refresh unavailable. Showing the previous stories.' : 'Feed unavailable. Open Hacker News directly or try again.';
+    } finally {
+      clearTimeout(timeout);
+      refresh.disabled = false;
+    }
+  }
+
+  feed.addEventListener('toggle', () => { if (feed.open && !loaded && !refresh.disabled) loadNews(); });
+  refresh.addEventListener('click', loadNews);
+  function openLinkedFeed() {
+    if (location.hash === '#updates') feed.open = true;
+  }
+  window.addEventListener('hashchange', openLinkedFeed);
+  openLinkedFeed();
+}
+
+function loadAnimationScript(filename) {
+  return new Promise((resolve, reject) => {
+    const script = document.createElement('script');
+    script.src = 'https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/' + filename;
+    script.onload = resolve;
+    script.onerror = reject;
+    document.head.append(script);
+  });
+}
+
+const tiltSurfaces = '.topology, .project-card, .feature, .skills-grid article, .lab, .detail-visual';
+const scrollSurfaces = [
+  '.section-heading h2', '.project-info', '.topology .panel-bar', '.timeline > *',
+  '.feature .flow', '.lab-inspector', '.skills-grid article', '.credentials',
+  '#about .lede', '#contact .contact-form', '.subpage h1', '.project-detail-content h2',
+  '.project-cta', '.footer-inner'
+].join(', ');
+const precisePointer = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+
+function addPointerTilt(surface) {
+  let frame;
+  let bounds;
+
+  function reset() {
+    cancelAnimationFrame(frame);
+    surface.removeAttribute('data-tilting');
+    surface.style.removeProperty('--tilt-x');
+    surface.style.removeProperty('--tilt-y');
+  }
+
+  surface.addEventListener('pointerenter', () => {
+    bounds = surface.getBoundingClientRect();
+  });
+  surface.addEventListener('pointermove', (event) => {
+    if (!precisePointer.matches || !bounds || event.pointerType === 'touch') return;
+    cancelAnimationFrame(frame);
+    frame = requestAnimationFrame(() => {
+      const x = Math.max(-.5, Math.min(.5, (event.clientX - bounds.left) / bounds.width - .5));
+      const y = Math.max(-.5, Math.min(.5, (event.clientY - bounds.top) / bounds.height - .5));
+      surface.style.setProperty('--tilt-x', (-y * 20).toFixed(2) + 'deg');
+      surface.style.setProperty('--tilt-y', (x * 24).toFixed(2) + 'deg');
+      surface.dataset.tilting = '';
+    });
+  });
+  surface.addEventListener('pointerleave', reset);
+  surface.addEventListener('pointercancel', reset);
+  precisePointer.addEventListener('change', reset);
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll(tiltSurfaces).forEach(addPointerTilt);
+  if (reducedMotion.matches) return;
+
+  loadAnimationScript('gsap.min.js').then(() => loadAnimationScript('ScrollTrigger.min.js')).then(() => {
+    gsap.registerPlugin(ScrollTrigger);
+    gsap.matchMedia().add({
+      motion: '(prefers-reduced-motion: no-preference)',
+      touch: '(pointer: coarse)'
+    }, ({ conditions }) => {
+      if (!conditions.motion) return;
+      const rotation = conditions.touch ? 10 : 17;
+      const heroItems = document.querySelectorAll('.hero-copy > *');
+      if (heroItems.length && scrollY < 80) {
+        gsap.from(heroItems, {
+          transformPerspective: 850, rotationX: -rotation, y: 8, duration: .45,
+          ease: 'power2.out', stagger: .045, clearProps: 'transform,transformOrigin'
+        });
+      }
+
+      document.querySelectorAll(scrollSurfaces).forEach((item) => {
+        gsap.from(item, {
+          transformPerspective: 950, transformOrigin: '50% 75%', rotationX: rotation,
+          y: 8, duration: .45, ease: 'power2.out', clearProps: 'transform,transformOrigin',
+          scrollTrigger: { trigger: item, start: 'top 92%', once: true }
+        });
+      });
+    });
+  }).catch(() => { /* Animation is optional. */ });
+});
