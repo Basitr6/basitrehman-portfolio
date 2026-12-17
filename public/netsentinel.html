@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>NetSentinel | Python Network Monitoring by Basit Rehman</title>
+  <meta name="description" content="See how my Python and Scapy desktop monitor flags unfamiliar devices, records network changes and exports observations for a human review. Try a sample alert.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <script>try { if (localStorage.getItem('basit-ink-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="portfolio-plus.css?v=15">
+  <link rel="canonical" href="https://basitrehman.tech/netsentinel">
+  <meta property="og:site_name" content="Basit Rehman">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="NetSentinel | Python Network Monitoring by Basit Rehman">
+  <meta property="og:description" content="See how my Python and Scapy desktop monitor flags unfamiliar devices, records network changes and exports observations for a human review. Try a sample alert.">
+  <meta property="og:url" content="https://basitrehman.tech/netsentinel">
+  <meta property="og:image" content="https://basitrehman.tech/assets/share/netsentinel.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Basit Rehman · NetSentinel">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basitrehman.tech/assets/share/netsentinel.jpg">
+  <meta name="twitter:image:alt" content="Basit Rehman · NetSentinel">
+  <meta name="twitter:title" content="NetSentinel | Python Network Monitoring by Basit Rehman">
+  <meta name="twitter:description" content="See how my Python and Scapy desktop monitor flags unfamiliar devices, records network changes and exports observations for a human review. Try a sample alert.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://basitrehman.tech/netsentinel","headline":"NetSentinel","image":"https://basitrehman.tech/assets/share/netsentinel.jpg","description":"See how my Python and Scapy desktop monitor flags unfamiliar devices, records network changes and exports observations for a human review. Try a sample alert.","author":{"@type":"Person","name":"Basit Rehman","url":"https://basitrehman.tech/","image":"https://basitrehman.tech/assets/basit-rehman.webp","sameAs":["https://github.com/Basitr6","https://www.linkedin.com/in/basit-rehman/"],"knowsAbout":["Python automation","Computer engineering","Cisco networking","Network monitoring","Verilog","Traffic simulation"]}}</script>
+  <script defer src="spotlight.js?v=14"></script>
+  <script defer src="actions.js?v=14"></script>
+  <script defer src="pages.js?v=14"></script>
+</head>
+<body class="article-page feature-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="./" aria-label="Basit Rehman, home">Basit Rehman</a>
+    <nav aria-label="Main"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#hiring">Recruiters</a><a href="./#contact">Contact</a></nav>
+    <div class="tools">
+      <button class="icon-btn theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"/></svg></button>
+      <a class="button resume" href="./">Portfolio</a>
+    </div>
+  </div></header>
+  <main class="wrap" id="main">
+
+ <article>
+  <header class="feature-top">
+   <div>
+    <p class="eyebrow">Python · Network monitoring</p>
+    <h1>Net<em>Sentinel</em></h1>
+    <p class="lead">A desktop monitor that flags unfamiliar devices and unusual address mappings, then saves the observations for review.</p>
+    <div class="feature-actions"><a class="button primary" href="./#lab/monitor"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Review sample alerts</a>
+    <a class="text-link" href="https://github.com/Basitr6/NetSentinel" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>View source</a></div>
+   </div>
+   <figure class="workprint" aria-hidden="true"><svg class="project-sketch"><use href="assets/work.svg#netsentinel"/></svg></figure>
+  </header>
+  <div class="story-grid">
+    <aside><p class="eyebrow">Sample activity log</p><ul><li>09:12   Known printer</li><li>09:18   New laptop</li><li>09:24   Mapping changed</li></ul><a class="text-link" href="./#projects">All projects</a></aside>
+    <div class="narrative"><p class="opener">A network alert is useful when I can go back and see exactly what changed. I built NetSentinel to keep a record of the address, device and time behind each flag.</p>
+     
+     <section><h2>Keeping the window responsive</h2><p>I separated the Python monitoring code from the CustomTkinter dashboard. The background work can continue while the user reads the current device list.</p></section><section><h2>Two different reasons to investigate</h2><p>The tool compares observed device addresses with a YAML allowlist and highlights possible ARP anomalies. An unfamiliar laptop and an unexpected IP-to-MAC association need different follow-up, so I keep the observations visible.</p></section><section><h2>What a flag means</h2><p>A device can legitimately serve multiple addresses. A shared MAC address alone cannot establish spoofing. Timestamped CSV records let me compare the observation against earlier checks and the known device list before drawing a conclusion.</p></section>
+     <section class="sample"><p class="eyebrow">Reading an alert</p><h2>09:24 · Address change</h2><p>The same device address appears against another network address. The first question is whether that change was expected.</p>
+     <details><summary>What does the alert prove?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary><p>It records a change. I would first check the device inventory and compare earlier observations. The example in the demo uses sample records and never reads your network.</p></details></section>
+     <a class="text-link" href="./#lab/monitor"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Review sample alerts</a>
+    </div>
+  </div>
+  <div class="next-work"><div><p class="eyebrow">Next project</p><h2><a href="risc-v-simulator">RISC-V Processor Simulator</a></h2></div>
+    <a class="button" href="./#contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Discuss this project</a></div>
+ </article>
+ </main>
+<footer class="wrap">
+<a class="brand" href="./">Basit Rehman</a>
+<nav aria-label="Footer"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#contact">Contact</a><a href="#main">Back to top</a></nav>
+</footer>
+  <p class="wrap privacy-note">This site counts button clicks and download requests without using tracking cookies. Email drafts open in your own mail app.</p>
+</body></html>

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Smart File Organizer | Python Automation by Basit Rehman</title>
+  <meta name="description" content="Preview file moves on Windows, skip conflicting filenames and undo the last batch. See how my Python and Tkinter utility handles recovery and try the demo.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <script>try { if (localStorage.getItem('basit-ink-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="portfolio-plus.css?v=15">
+  <link rel="canonical" href="https://basitrehman.tech/smart-file-organizer">
+  <meta property="og:site_name" content="Basit Rehman">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Smart File Organizer | Python Automation by Basit Rehman">
+  <meta property="og:description" content="Preview file moves on Windows, skip conflicting filenames and undo the last batch. See how my Python and Tkinter utility handles recovery and try the demo.">
+  <meta property="og:url" content="https://basitrehman.tech/smart-file-organizer">
+  <meta property="og:image" content="https://basitrehman.tech/assets/share/smart-file-organizer.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Basit Rehman · Smart File Organizer">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basitrehman.tech/assets/share/smart-file-organizer.jpg">
+  <meta name="twitter:image:alt" content="Basit Rehman · Smart File Organizer">
+  <meta name="twitter:title" content="Smart File Organizer | Python Automation by Basit Rehman">
+  <meta name="twitter:description" content="Preview file moves on Windows, skip conflicting filenames and undo the last batch. See how my Python and Tkinter utility handles recovery and try the demo.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://basitrehman.tech/smart-file-organizer","headline":"Smart File Organizer","image":"https://basitrehman.tech/assets/share/smart-file-organizer.jpg","description":"Preview file moves on Windows, skip conflicting filenames and undo the last batch. See how my Python and Tkinter utility handles recovery and try the demo.","author":{"@type":"Person","name":"Basit Rehman","url":"https://basitrehman.tech/","image":"https://basitrehman.tech/assets/basit-rehman.webp","sameAs":["https://github.com/Basitr6","https://www.linkedin.com/in/basit-rehman/"],"knowsAbout":["Python automation","Computer engineering","Cisco networking","Network monitoring","Verilog","Traffic simulation"]}}</script>
+  <script defer src="spotlight.js?v=14"></script>
+  <script defer src="actions.js?v=14"></script>
+  <script defer src="pages.js?v=14"></script>
+</head>
+<body class="article-page feature-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="./" aria-label="Basit Rehman, home">Basit Rehman</a>
+    <nav aria-label="Main"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#hiring">Recruiters</a><a href="./#contact">Contact</a></nav>
+    <div class="tools">
+      <button class="icon-btn theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"/></svg></button>
+      <a class="button resume" href="./">Portfolio</a>
+    </div>
+  </div></header>
+  <main class="wrap" id="main">
+
+ <article>
+  <header class="feature-top">
+   <div>
+    <p class="eyebrow">Python automation · Windows</p>
+    <h1>Smart File <em>Organizer</em></h1>
+    <p class="lead">A Windows utility that previews a batch of file moves, skips name conflicts and can undo the last batch.</p>
+    <div class="feature-actions"><a class="button primary" href="./#lab/files"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Try sorting a folder</a>
+    <a class="text-link" href="https://github.com/Basitr6/smart-file-organizer" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>View source</a></div>
+   </div>
+   <figure class="workprint" aria-hidden="true"><svg class="project-sketch"><use href="assets/work.svg#organizer"/></svg></figure>
+  </header>
+  <div class="story-grid">
+    <aside><p class="eyebrow">4 files in the sample</p><ul><li>3 moved</li><li>1 conflict skipped</li><li>3 restored</li></ul><a class="text-link" href="./#projects">All projects</a></aside>
+    <div class="narrative"><p class="opener">Suppose you have a report.pdf in Downloads and another in Documents. Both files matter. I wanted sorting a folder to feel safe even when several names collide.</p>
+     <figure class="evidence"><a href="assets/smart-file-organizer.png" target="_blank" rel="noopener"><img src="assets/organizer-window.webp" alt="Desktop window with a folder selector, file preview and controls for organizing files." width="1120" height="595" loading="lazy" decoding="async"></a><figcaption>The Windows interface · <a href="assets/smart-file-organizer.png" target="_blank" rel="noopener">Open full size</a></figcaption></figure>
+     <section><h2>Preview first</h2><p>The interface and command line share the same Python file logic. Extension rules in config.json map files to eight categories, with an Others folder for unrecognised types. I can change a rule without changing the interface.</p></section><section><h2>Deciding what to skip</h2><p>Before moving a file the organizer checks whether its destination path is occupied. It skips a matching name even if the contents differ. Only successful moves go into the history, with both original and destination paths.</p></section><section><h2>Testing recovery</h2><p>Three unit tests cover scanning, moving and undoing. In a separate four-file example, the photo, spreadsheet and notes moved. The report stayed put. Undo restored all three moved files. Recovery can reverse the latest batch and skips a return path that has since been occupied.</p></section>
+     <section class="sample"><p class="eyebrow">One name, two files</p><h2>report.pdf</h2><p>Documents already contains a file with that name. The existing report stays in place and the new one stays in Downloads.</p>
+     <details><summary>What if a folder changes after sorting?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary><p>Undo checks the original path a second time. If someone has since created a file at that address, the organizer leaves it alone. The log explains which files were restored.</p></details></section>
+     <a class="text-link" href="./#lab/files"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Try sorting a folder</a>
+    </div>
+  </div>
+  <div class="next-work"><div><p class="eyebrow">Next project</p><h2><a href="netsentinel">NetSentinel</a></h2></div>
+    <a class="button" href="./#contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Discuss this project</a></div>
+ </article>
+ </main>
+<footer class="wrap">
+<a class="brand" href="./">Basit Rehman</a>
+<nav aria-label="Footer"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#contact">Contact</a><a href="#main">Back to top</a></nav>
+</footer>
+  <p class="wrap privacy-note">This site counts button clicks and download requests without using tracking cookies. Email drafts open in your own mail app.</p>
+</body></html>

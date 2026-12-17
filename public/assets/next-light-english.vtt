@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.410 --> 00:00:03.970 line:7%
+Could a longer green light
+actually make traffic worse?
+
+00:00:04.560 --> 00:00:06.310 line:7%
+Watch the orange car.
+
+00:00:06.380 --> 00:00:09.160 line:7%
+A few extra seconds of green
+could get it through.
+
+00:00:09.640 --> 00:00:11.460 line:7%
+But if the next block is full,
+
+00:00:11.520 --> 00:00:13.670 line:7%
+we’ve just moved the traffic jam.
+
+00:00:14.160 --> 00:00:15.620 line:7%
+In our simulation,
+
+00:00:15.690 --> 00:00:19.670 line:7%
+the controller checks for space ahead
+before extending the green light.
+
+00:00:20.030 --> 00:00:22.070 line:7%
+This time, the road ahead is clear.
+
+00:00:22.140 --> 00:00:23.770 line:7%
+[Switch clicks. Traffic moves.]
+
+00:00:23.960 --> 00:00:26.400 line:7%
+Trips took nearly two percent
+less time.
+
+00:00:26.500 --> 00:00:29.560 line:7%
+But peak queues grew by
+almost eight percent.
+

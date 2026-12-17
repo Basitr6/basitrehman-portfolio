@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <pattern id="lines" width="3" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(26)"><path d="M0 0V4" stroke="#264aa5" stroke-width="1.8"/></pattern>
+</defs>
+<symbol viewBox="0 0 102 78" id="cisco">
+  <path d="m9 51 47 8 37-19-50-7Z" fill="url(#lines)" opacity=".5" stroke="none"/>
+  <g transform="translate(0 13)">
+    <path d="m6 29 31-15 56 8v14L61 52 6 43Z" fill="var(--paper)"/>
+    <path d="m6 29 55 8 32-15m-32 15v15M11 34l43 6v6l-43-6Z"/>
+    <path d="m61 37 32-15v14L61 52Z" fill="url(#lines)"/>
+    <path d="m15 35 0 5m4-4v5m4-5v5m4-4v5m4-4v4m7-3v4m4-4v4m4-4v5m4-4v5"/>
+  </g>
+  <path d="m7 23 31-15 56 8v14L62 46 7 37Z" fill="var(--paper)"/>
+  <path d="m7 23 55 8 32-15m-32 15v15M12 28l42 6v6l-42-6Z"/>
+  <path d="m62 31 32-15v14L62 46Z" fill="url(#lines)"/>
+  <path d="m16 29v5m4-4v5m4-5v5m4-4v5m4-4v4m7-3v4m4-4v4m4-4v5m4-4v5m-7-19 13 1m-12 3 9-6"/>
+  <path d="M16 31C-6 34-2 68 16 51m25-16C19 46 34 77 46 70 55 65 50 57 45 55" stroke-width="3"/>
+</symbol>
+<symbol viewBox="0 0 102 78" id="netsentinel">
+  <g transform="rotate(-12 50 40)">
+    <path d="M16 54c0-1 9-24 10-28M58 4l2 7M8 30l7 3m13-21 4 7" stroke-width="2.4"/>
+    <path d="m56 51 7-9L91 65Q94 70 86 74Z" fill="url(#lines)" stroke-width="2.5"/>
+    <circle cx="44" cy="36" r="26" fill="var(--paper)" stroke-width="2.7"/>
+    <circle cx="44" cy="36" r="22"/>
+    <path d="M24 36h10l3-6 5 16 5-23 5 13h12M32 51Q46 61 58 48" stroke-width="2"/>
+    <path d="M32 22q-5 3-5 9M69 52l-4 6"/>
+  </g>
+</symbol>
+<symbol viewBox="0 0 102 78" id="organizer">
+  <path d="m12 65-5-47 25-6 8 7 39-7 6 40Z" fill="url(#lines)"/>
+  <path d="m20 57-4-45 57-7 6 39zm4 3-3-41 57-8 6 35Z" fill="var(--paper)"/>
+  <path d="m28 25 25-4m-24 8 41-6M12 65l15-31 66-10-13 32-68 9Z" fill="var(--paper)"/>
+  <path d="M12 65l5 2 64-9 12-31M69 46l10-2m-12 6 10-2"/>
+</symbol>
+<symbol viewBox="0 0 102 78" id="risc-v">
+  <path d="m11 29 38-17 42 13v14L53 60 11 46Z" fill="url(#lines)"/>
+  <path d="m11 29 38-17 42 13-38 19Z" fill="var(--paper)"/>
+  <path d="m23 28 27-11 28 9-25 12Z" fill="url(#lines)"/>
+  <path d="m15 42-4 3v7m43 56 5 2v6M17 24l-4-4M56 13l5-5"/><path d="m20 43.7-4 3v7m48 53.3 5 2v6M21 22.23l-4-4M60 14.32l5-5"/><path d="m25 45.4-4 3v7m53 50.6 5 2v6M25 20.46l-4-4M64 15.64l5-5"/><path d="m30 47.1-4 3v7m58 47.9 5 2v6M29 18.689999999999998l-4-4M68 16.96l5-5"/><path d="m35 48.8-4 3v7m63 45.2 5 2v6M33 16.92l-4-4M72 18.28l5-5"/><path d="m40 50.5-4 3v7m68 42.5 5 2v6M37 15.15l-4-4M76 19.6l5-5"/><path d="m45 52.2-4 3v7m73 39.8 5 2v6M41 13.379999999999999l-4-4M80 20.92l5-5"/><path d="m50 53.9-4 3v7m78 37.099999999999994 5 2v6M45 11.61l-4-4M84 22.240000000000002l5-5"/>
+</symbol>
+<symbol viewBox="0 0 102 78" id="traffic">
+  <g transform="rotate(9 48 36)">
+    <path d="m36 9 30 2v46l-10 6-26-6V12Z" fill="url(#lines)"/>
+    <path d="M31 8 57 12V63L31 57Z" fill="var(--paper)"/>
+    <path d="m31 8 9-4 26 5-9 3M39 60v11l7 1V60M57 61l9-5V9"/>
+    <ellipse cx="44" cy="20" rx="7" ry="6" fill="currentColor"/><ellipse cx="44" cy="35" rx="7" ry="6" fill="url(#lines)"/><ellipse cx="44" cy="50" rx="7" ry="6"/>
+    <path d="M23 16h-9m11 8-7 6m56-12 9-5M25 9l-5-6"/>
+  </g>
+</symbol>
+</svg>

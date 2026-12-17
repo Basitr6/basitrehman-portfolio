@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Engineering Notes | Python, Cisco &amp; Traffic Research | Basit Rehman</title>
+  <meta name="description" content="Notes from my PTCL internship, Python desktop projects and traffic research. Read about VLAN mismatches, file recovery and how I check a forecast.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <script>try { if (localStorage.getItem('basit-ink-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="portfolio-plus.css?v=15">
+  <link rel="canonical" href="https://basitrehman.tech/notes">
+  <meta property="og:site_name" content="Basit Rehman">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Engineering Notes | Python, Cisco &amp; Traffic Research | Basit Rehman">
+  <meta property="og:description" content="Notes from my PTCL internship, Python desktop projects and traffic research. Read about VLAN mismatches, file recovery and how I check a forecast.">
+  <meta property="og:url" content="https://basitrehman.tech/notes">
+  <meta property="og:image" content="https://basitrehman.tech/assets/share/notes.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Basit Rehman · Engineering Notes">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basitrehman.tech/assets/share/notes.jpg">
+  <meta name="twitter:image:alt" content="Basit Rehman · Engineering Notes">
+  <meta name="twitter:title" content="Engineering Notes | Python, Cisco &amp; Traffic Research | Basit Rehman">
+  <meta name="twitter:description" content="Notes from my PTCL internship, Python desktop projects and traffic research. Read about VLAN mismatches, file recovery and how I check a forecast.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Engineering notes","url":"https://basitrehman.tech/notes","author":{"@type":"Person","name":"Basit Rehman","url":"https://basitrehman.tech/","image":"https://basitrehman.tech/assets/basit-rehman.webp","sameAs":["https://github.com/Basitr6","https://www.linkedin.com/in/basit-rehman/"],"knowsAbout":["Python automation","Computer engineering","Cisco networking","Network monitoring","Verilog","Traffic simulation"]},"description":"Notes from my PTCL internship, Python desktop projects and traffic research. Read about VLAN mismatches, file recovery and how I check a forecast."}</script>
+  <script defer src="spotlight.js?v=14"></script>
+  <script defer src="actions.js?v=14"></script>
+
+  <script defer src="pages.js?v=14"></script>
+  
+</head>
+<body class="article-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="./" aria-label="Basit Rehman, home">Basit Rehman</a>
+    <nav aria-label="On this page"><a href="#trunk">Switching</a><a href="#undo">Python</a><a href="#forecast">Forecasting</a></nav>
+    <div class="tools">
+      <button class="icon-btn theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"/></svg></button>
+      <a class="button resume" href="./#projects">Portfolio</a>
+    </div>
+  </div></header>
+  <main id="main" class="wrap">
+<div class="writing">
+  <header class="writing-intro"><p class="eyebrow">Basit Rehman</p><h1>Engineering <em>notes</em></h1>
+    <p class="lead">Three decisions from my internship, a desktop project and my final-year research.</p>
+    <nav class="contents" aria-label="Choose a note"><a href="#trunk">A warning on a working link</a><a href="#undo">When undo should skip a file</a><a href="#forecast">The forecasts that matter most</a></nav>
+  </header>
+  <article id="trunk" class="paper-block">
+    <p class="eyebrow">Networking · PTCL internship</p>
+    <h2>A warning on a working link</h2>
+    <p>During my internship, Cisco IOS reported a native VLAN mismatch on a trunk in the lab. The cable connected the two switches, but each end had a different idea of which VLAN should receive untagged frames.</p>
+    <h3>What I compared</h3>
+    <p>I checked the native VLAN setting on each side. A trunk carries traffic for several VLANs. Most frames carry a tag that identifies the VLAN. When an untagged frame arrives, the receiving switch uses its local native VLAN setting.</p>
+    <p>That setting has to agree at both ends for the design to work. I configured both sides to use VLAN 999, the native VLAN in our lab design. The choice of number was specific to the lab.</p>
+    <h3>What I kept for the report</h3>
+    <p>I checked the trunk again and included the verification output in my report. That made the change easier to review. Anyone reading it could compare the original warning with the final settings at both ends.</p>
+    <a class="text-link" href="./#internship">View the internship entry</a>
+  </article>
+  <article id="undo" class="paper-block">
+    <p class="eyebrow">Python · Smart File Organizer</p>
+    <h2>When undo should skip a file</h2>
+    <p>Suppose the organizer moves <code>notes.txt</code> from Downloads to Documents. Before you undo the move, you save a new file called <code>notes.txt</code> in Downloads. Which file should win?</p>
+    <p>My answer is to leave both alone. A batch history tells me what moved. It cannot tell me that the original path is still empty.</p>
+    <h3>Record what happened</h3>
+    <p>The interface and command line share the same file logic. The organizer skips a file if the destination is occupied. Only successful moves go into the history, each with an original path and a destination.</p>
+    <h3>Check again on the way back</h3>
+    <p>Undo reads the most recent batch and checks each return path. If another file is there, the organizer skips the return move and leaves both copies intact.</p>
+    <p>Try the example in the lab. Two copies of <code>report.pdf</code> already exist. The other three files can move and come back without changing either report.</p>
+    <a class="text-link" href="./#lab/files">Try the file organizer demo</a>
+  </article>
+  <article id="forecast" class="paper-block">
+    <p class="eyebrow">Machine learning · Final-year project</p>
+    <h2>The forecasts that matter most</h2>
+    <p>One way to predict traffic speed is to copy the most recent reading. On a quiet road, that can be a hard baseline to beat. Our graph model improved the overall mean absolute error from 1.3044 to 1.1871 mph.</p>
+    <h3>Which errors did the average hide?</h3>
+    <p>A driver approaching a sudden slowdown has a different question. How often did the model catch a newly critical observation in time? At the 15-minute horizon, it caught 200 out of 3,318. That leaves 3,118 misses.</p>
+    <p>Both findings can be true. The average measures the size of the errors across all observations. Recall counts how many of the actual critical cases we caught.</p>
+    <h3>Why the controller got a scheduled alert</h3>
+    <p>We tested the signal controller separately in SUMO, using a scheduled alert at one junction. That experiment lets us compare timing policies under the same conditions. It leaves open how the controller would perform with a late or missing forecast.</p>
+    <a class="text-link" href="traffic#results">Explore the measured results</a>
+  </article>
+</div>
+</main>
+  <footer class="wrap">
+    <a class="brand" href="./">Basit Rehman</a>
+    <nav aria-label="Footer"><a href="./#contact">Contact</a><a href="assets/basit-rehman-resume.pdf?v=10">Resume</a><a href="#main">Back to top</a></nav>
+  </footer>
+  <p class="wrap privacy-note">This site counts button clicks and download requests without using tracking cookies. Email drafts open in your own mail app.</p>
+</body></html>
