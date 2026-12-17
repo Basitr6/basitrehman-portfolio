@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RISC-V Processor Simulator | Verilog &amp; Python | Basit Rehman</title>
+  <meta name="description" content="Trace a program through my five-stage Verilog model and Python assembler. Follow the register and memory checks in two interactive RISC-V examples.">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Fraunces_400Regular.woff" as="font" type="font/woff" crossorigin>
+  <script>try { if (localStorage.getItem('basit-ink-theme') === 'dark') document.documentElement.dataset.theme = 'dark' } catch {}</script>
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="portfolio-plus.css?v=15">
+  <link rel="canonical" href="https://basitrehman.tech/risc-v-simulator">
+  <meta property="og:site_name" content="Basit Rehman">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="RISC-V Processor Simulator | Verilog &amp; Python | Basit Rehman">
+  <meta property="og:description" content="Trace a program through my five-stage Verilog model and Python assembler. Follow the register and memory checks in two interactive RISC-V examples.">
+  <meta property="og:url" content="https://basitrehman.tech/risc-v-simulator">
+  <meta property="og:image" content="https://basitrehman.tech/assets/share/risc-v-simulator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:alt" content="Basit Rehman · RISC-V Processor Simulator">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://basitrehman.tech/assets/share/risc-v-simulator.jpg">
+  <meta name="twitter:image:alt" content="Basit Rehman · RISC-V Processor Simulator">
+  <meta name="twitter:title" content="RISC-V Processor Simulator | Verilog &amp; Python | Basit Rehman">
+  <meta name="twitter:description" content="Trace a program through my five-stage Verilog model and Python assembler. Follow the register and memory checks in two interactive RISC-V examples.">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","url":"https://basitrehman.tech/risc-v-simulator","headline":"RISC-V Processor Simulator","image":"https://basitrehman.tech/assets/share/risc-v-simulator.jpg","description":"Trace a program through my five-stage Verilog model and Python assembler. Follow the register and memory checks in two interactive RISC-V examples.","author":{"@type":"Person","name":"Basit Rehman","url":"https://basitrehman.tech/","image":"https://basitrehman.tech/assets/basit-rehman.webp","sameAs":["https://github.com/Basitr6","https://www.linkedin.com/in/basit-rehman/"],"knowsAbout":["Python automation","Computer engineering","Cisco networking","Network monitoring","Verilog","Traffic simulation"]}}</script>
+  <script defer src="spotlight.js?v=14"></script>
+  <script defer src="actions.js?v=14"></script>
+  <script defer src="pages.js?v=14"></script>
+</head>
+<body class="article-page feature-page">
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="mast"><div class="wrap bar">
+    <a class="brand" href="./" aria-label="Basit Rehman, home">Basit Rehman</a>
+    <nav aria-label="Main"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#hiring">Recruiters</a><a href="./#contact">Contact</a></nav>
+    <div class="tools">
+      <button class="icon-btn theme" aria-label="Switch to dark mode" title="Switch to dark mode"><svg class="icon sun" aria-hidden="true" focusable="false"><use href="assets/icons.svg#sun"/></svg><svg class="icon moon" aria-hidden="true" focusable="false"><use href="assets/icons.svg#moon"/></svg></button>
+      <a class="button resume" href="./">Portfolio</a>
+    </div>
+  </div></header>
+  <main class="wrap" id="main">
+
+ <article>
+  <header class="feature-top">
+   <div>
+    <p class="eyebrow">Computer architecture · Verilog</p>
+    <h1>RISC-V Processor <em>Simulator</em></h1>
+    <p class="lead">I built a five-stage processor and a small assembler so I could trace a program from its first instruction to the value in a register.</p>
+    <div class="feature-actions"><a class="button primary" href="./#lab/cpu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Step through a program</a>
+    <a class="text-link" href="https://github.com/Basitr6/RISC--V-Simulator-" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#github"/></svg>View source</a></div>
+   </div>
+   <figure class="workprint" aria-hidden="true"><svg class="project-sketch"><use href="assets/work.svg#risc-v"/></svg></figure>
+  </header>
+  <div class="story-grid">
+    <aside><p class="eyebrow">Worked example</p><ul><li>x1   ←   12</li><li>x2   ←   7</li><li>x3   ←   19</li></ul><a class="text-link" href="./#projects">All projects</a></aside>
+    <div class="narrative"><p class="opener">The last line of my first example adds two registers. The interesting part is that the instructions setting those registers can still be moving through the processor when the addition needs them.</p>
+     
+     <section><h2>From assembly to a register</h2><p>My Python assembler supports 12 instructions, including arithmetic, loads, stores and branches. The Verilog core splits the work into fetch, decode, execute, memory access and write-back. The dashboard puts register and memory values beside the program.</p></section><section><h2>When the next instruction needs a result</h2><p>The forwarding unit can pass a recent result straight to the next operation. When the arithmetic unit is busy, the control logic holds the program counter and pipeline until execution can continue.</p></section><section><h2>Two checks by hand</h2><p>In source.asm, the first two instructions load 12 and 7. The final ADD should leave 19 in x3. In test.asm, a store writes 15 to address 4 and a load reads it back into x3. The lab walks through both examples using the machine words from the assembler.</p></section>
+     <section class="sample"><p class="eyebrow">A register check</p><h2>x3 = 12 + 7</h2><p>The final addition depends on the results of the previous two instructions. It should put 19 into register x3.</p>
+     <details><summary>How do I check memory independently?<svg class="icon" aria-hidden="true"><use href="assets/icons.svg#plus"/></svg></summary><p>The second example writes 15 to address 4 and loads it back. Checking that x3 also contains 15 gives me a concrete comparison between the register display, the memory view and the assembly program.</p></details></section>
+     <a class="text-link" href="./#lab/cpu"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#play"/></svg>Step through a program</a>
+    </div>
+  </div>
+  <div class="next-work"><div><p class="eyebrow">Next project</p><h2><a href="cisco-enterprise-network">Cisco Enterprise Network</a></h2></div>
+    <a class="button" href="./#contact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#mail"/></svg>Discuss this project</a></div>
+ </article>
+ </main>
+<footer class="wrap">
+<a class="brand" href="./">Basit Rehman</a>
+<nav aria-label="Footer"><a href="./#projects">Projects</a><a href="services">Services</a><a href="./#contact">Contact</a><a href="#main">Back to top</a></nav>
+</footer>
+  <p class="wrap privacy-note">This site counts button clicks and download requests without using tracking cookies. Email drafts open in your own mail app.</p>
+</body></html>

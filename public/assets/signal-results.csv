@@ -1,0 +1,4 @@
+Policy,Mean trip duration (seconds),Mean peak upstream queue (vehicles),Mean completed trips,Runs per policy,Duration per run (seconds)
+Fixed timing,263.53,236.33,3518.33,3,3600
+Reactive control,225.10,110.33,3526.33,3,3600
+PCASP,221.08,119.00,3556.67,3,3600
